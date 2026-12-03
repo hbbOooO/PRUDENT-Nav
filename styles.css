@@ -120,6 +120,31 @@ h1 { margin: 0; font-family: var(--serif); font-weight: 400; }
   letter-spacing: -.65px;
   line-height: 1.3;
 }
+.paper-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px auto 0;
+}
+.resource-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 10px 19px;
+  border: 1px solid #c7ccd2;
+  border-radius: 4px;
+  background: #f5f6f7;
+  color: #535d68;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.resource-button:disabled { cursor: not-allowed; opacity: 1; }
+.resource-button svg { width: 17px; height: 17px; flex-shrink: 0; }
 .hero-rule {
   height: 1px;
   width: min(100%, 850px);
@@ -159,7 +184,8 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0; }
   color: var(--muted);
   max-width: 800px;
 }
-.method-section, .demos-section, .results-section { border-top: 1px solid var(--line); }
+.abstract-section, .method-section, .results-section { border-top: 1px solid var(--line); }
+.demos-section { padding-top: 35px; }
 
 /* Unboxed research figures with a conventional, readable caption. */
 .method-figure { margin: 0; }

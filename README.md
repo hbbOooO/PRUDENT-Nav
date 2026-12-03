@@ -2,7 +2,7 @@
 
 A static academic project page for **PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation**.
 
-The title, abstract, method overview (Figure 3), and main comparisons (Tables 1–2) follow `paper_1946.pdf`. The original manuscript and research code are intentionally not distributed in this website repository. No arXiv or research-code links are displayed.
+The title, abstract, method overview (Figure 3), and main comparisons (Tables 1–2) follow `paper_1946.pdf`. The original manuscript and research code are intentionally not distributed in this website repository. The title block includes disabled arXiv and GitHub Code buttons; their destination URLs are intentionally unset until release. Demos appear before the abstract and method overview.
 
 ## Preview locally
 

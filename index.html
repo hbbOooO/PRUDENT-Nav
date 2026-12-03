@@ -23,39 +23,28 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#abstract">Skip to content</a>
+  <a class="skip-link" href="#demos">Skip to content</a>
   <header class="site-header">
     <nav class="navigation" aria-label="Main navigation">
       <a class="wordmark" href="#top" aria-label="PRUDENT-Nav, top of page">PRUDENT<span>-Nav</span></a>
       <div class="navigation-links">
-        <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#results">Results</a>
+        <a href="#demos">Demos</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a>
       </div>
     </nav>
   </header>
   <main id="top">
     <section class="hero" aria-labelledby="paper-title">
       <h1 id="paper-title"><span class="paper-name">PRUDENT-Nav:</span><span class="paper-subtitle">A Deliberative Harness for Reliable<br class="desktop-break"> Lifelong Embodied Navigation</span></h1>
+      <div class="paper-actions" role="group" aria-label="Paper resources">
+        <!-- Replace these disabled buttons with links when the resource URLs are available. -->
+        <button class="resource-button" type="button" disabled title="arXiv link coming soon" aria-label="arXiv — link coming soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></svg><span>arXiv</span>
+        </button>
+        <button class="resource-button" type="button" disabled title="GitHub code link coming soon" aria-label="GitHub Code — link coming soon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.73 2.64 1.23 3.29.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.25-5.15-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.62 1.56.23 2.71.12 2.99.72.79 1.15 1.8 1.15 3.03 0 4.33-2.64 5.28-5.16 5.56.41.35.77 1.03.77 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>GitHub Code</span>
+        </button>
+      </div>
       <div class="hero-rule" aria-hidden="true"></div>
-    </section>
-
-    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
-      <div class="reading-width">
-        <h2 id="abstract-title">Abstract</h2>
-        <div class="abstract-copy"><p>Lifelong embodied navigation requires agents to accomplish successive goals under incomplete scene observations while accumulating and reusing experience across tasks. Although existing navigation systems can retrieve plausible goal candidates from scene memory, such candidates do not necessarily provide appropriate viewpoints for inspection or sufficient evidence for task completion. Moreover, verification failures should inform subsequent decisions rather than merely terminate individual attempts.</p><p>To address these challenges, we propose PRUDENT-Nav, a deliberative navigation harness that integrates verification feedback into a closed-loop decision-making process. Specifically, a Verification-Gated Decision Loop (VGDL) coordinates candidate assessment, goal-conditioned viewpoint grounding, and arrival validation, where rejection updates candidate eligibility and guides subsequent search and recovery. Dual-Perspective Episodic Memory (DPEM) maintains a Query Bank of confirmed request–stop associations and Scene Notes of candidate-specific verification findings, enabling conditional experience reuse across tasks. Cost-Aware Exploration (CAE) further balances frontier potential against navigation cost to improve exploration efficiency.</p><p>On GOAT-Bench, PRUDENT-Nav achieves 81.65% SR and 55.50% SPL, surpassing the strongest reported SR among the compared methods by 4.05%. Under the stricter 0.25 m success criterion, it improves the best reported SR and SPL by 13.89% and 10.67%, respectively. PRUDENT-Nav further achieves 81.10% SR on HM3D-v2 and 63.35% SR on HM3D-OVON, exceeding the highest reported SR among the compared methods by 0.30% and 4.05%, respectively. Extensive ablations demonstrate the complementary benefits of verification-driven decisions, episodic memory, and cost-aware exploration.</p></div>
-      </div>
-    </section>
-
-    <section class="section method-section" id="method" aria-labelledby="method-title">
-      <div class="content-width">
-        <div class="section-heading"><h2 id="method-title">Method overview</h2></div>
-        <figure class="method-figure">
-          <button type="button" class="figure-button" id="open-method" aria-label="Enlarge the PRUDENT-Nav method overview" aria-haspopup="dialog">
-            <img src="assets/images/method.webp" width="2430" height="1395" alt="PRUDENT-Nav overview: frontier and candidate selection reads Dual-Perspective Episodic Memory. The Verification-Gated Decision Loop coordinates Visit Assessment, Viewpoint Grounding, and Arrival Validation. Rejection excludes snapshots and cools down objects; confirmation stops the agent. Cost-Aware Exploration supplies new views." decoding="async">
-            <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Enlarge figure</span>
-          </button>
-          <figcaption><strong>PRUDENT-Nav overview.</strong> VGDL coordinates candidate assessment, viewpoint grounding, and arrival validation, with rejection triggering search-state updates. DPEM supports cross-request experience reuse through Query Bank and Scene Notes, while CAE guides frontier selection when further exploration is needed.</figcaption>
-        </figure>
-      </div>
     </section>
 
     <section class="section demos-section" id="demos" aria-labelledby="demos-title">
@@ -86,6 +75,26 @@
         </div>
         <p class="demo-status visually-hidden" role="status" aria-live="polite"></p>
         <noscript><p class="noscript-videos">Additional demos: <a href="assets/videos/verification-recovery.mp4">Verification & recovery</a>, <a href="assets/videos/query-bank.mp4">Query Bank reuse</a>, <a href="assets/videos/scene-notes.mp4">Scene Notes & grounding</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="reading-width">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="abstract-copy"><p>Lifelong embodied navigation requires agents to accomplish successive goals under incomplete scene observations while accumulating and reusing experience across tasks. Although existing navigation systems can retrieve plausible goal candidates from scene memory, such candidates do not necessarily provide appropriate viewpoints for inspection or sufficient evidence for task completion. Moreover, verification failures should inform subsequent decisions rather than merely terminate individual attempts.</p><p>To address these challenges, we propose PRUDENT-Nav, a deliberative navigation harness that integrates verification feedback into a closed-loop decision-making process. Specifically, a Verification-Gated Decision Loop (VGDL) coordinates candidate assessment, goal-conditioned viewpoint grounding, and arrival validation, where rejection updates candidate eligibility and guides subsequent search and recovery. Dual-Perspective Episodic Memory (DPEM) maintains a Query Bank of confirmed request–stop associations and Scene Notes of candidate-specific verification findings, enabling conditional experience reuse across tasks. Cost-Aware Exploration (CAE) further balances frontier potential against navigation cost to improve exploration efficiency.</p><p>On GOAT-Bench, PRUDENT-Nav achieves 81.65% SR and 55.50% SPL, surpassing the strongest reported SR among the compared methods by 4.05%. Under the stricter 0.25 m success criterion, it improves the best reported SR and SPL by 13.89% and 10.67%, respectively. PRUDENT-Nav further achieves 81.10% SR on HM3D-v2 and 63.35% SR on HM3D-OVON, exceeding the highest reported SR among the compared methods by 0.30% and 4.05%, respectively. Extensive ablations demonstrate the complementary benefits of verification-driven decisions, episodic memory, and cost-aware exploration.</p></div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="content-width">
+        <div class="section-heading"><h2 id="method-title">Method overview</h2></div>
+        <figure class="method-figure">
+          <button type="button" class="figure-button" id="open-method" aria-label="Enlarge the PRUDENT-Nav method overview" aria-haspopup="dialog">
+            <img src="assets/images/method.webp" width="2430" height="1395" alt="PRUDENT-Nav overview: frontier and candidate selection reads Dual-Perspective Episodic Memory. The Verification-Gated Decision Loop coordinates Visit Assessment, Viewpoint Grounding, and Arrival Validation. Rejection excludes snapshots and cools down objects; confirmation stops the agent. Cost-Aware Exploration supplies new views." decoding="async">
+            <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Enlarge figure</span>
+          </button>
+          <figcaption><strong>PRUDENT-Nav overview.</strong> VGDL coordinates candidate assessment, viewpoint grounding, and arrival validation, with rejection triggering search-state updates. DPEM supports cross-request experience reuse through Query Bank and Scene Notes, while CAE guides frontier selection when further exploration is needed.</figcaption>
+        </figure>
       </div>
     </section>
 
