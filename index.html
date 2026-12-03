@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PRUDENT-Nav is a deliberative harness for reliable lifelong embodied navigation, integrating verification-driven decisions, episodic memory, and cost-aware exploration.">
+  <meta name="theme-color" content="#14746f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation">
+  <meta property="og:description" content="A deliberative harness for reliable lifelong embodied navigation.">
+  <meta property="og:url" content="https://hbboooo.github.io/PRUDENT-Nav/">
+  <meta property="og:image" content="https://hbboooo.github.io/PRUDENT-Nav/assets/images/method.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation">
+  <meta name="twitter:description" content="Verification-driven decisions, episodic memory, and cost-aware exploration for lifelong navigation.">
+  <meta name="twitter:image" content="https://hbboooo.github.io/PRUDENT-Nav/assets/images/method.png">
+  <meta name="citation_title" content="PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation">
+  <title>PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hbboooo.github.io/PRUDENT-Nav/">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#abstract">Skip to content</a>
+  <header class="site-header">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="PRUDENT-Nav, top of page">PRUDENT<span>-Nav</span></a>
+      <div class="navigation-links">
+        <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#results">Results</a>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="paper-title">
+      <h1 id="paper-title"><span class="paper-name">PRUDENT-Nav<span class="visually-hidden">:</span></span><span class="paper-subtitle">A Deliberative Harness for Reliable<br class="desktop-break"> Lifelong Embodied Navigation</span></h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+    </section>
+
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="reading-width">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="abstract-copy"><p>Lifelong embodied navigation requires agents to accomplish successive goals under incomplete scene observations while accumulating and reusing experience across tasks. Although existing navigation systems can retrieve plausible goal candidates from scene memory, such candidates do not necessarily provide appropriate viewpoints for inspection or sufficient evidence for task completion. Moreover, verification failures should inform subsequent decisions rather than merely terminate individual attempts.</p><p>To address these challenges, we propose PRUDENT-Nav, a deliberative navigation harness that integrates verification feedback into a closed-loop decision-making process. Specifically, a Verification-Gated Decision Loop (VGDL) coordinates candidate assessment, goal-conditioned viewpoint grounding, and arrival validation, where rejection updates candidate eligibility and guides subsequent search and recovery. Dual-Perspective Episodic Memory (DPEM) maintains a Query Bank of confirmed request–stop associations and Scene Notes of candidate-specific verification findings, enabling conditional experience reuse across tasks. Cost-Aware Exploration (CAE) further balances frontier potential against navigation cost to improve exploration efficiency.</p><p>On GOAT-Bench, PRUDENT-Nav achieves 81.65% SR and 55.50% SPL, surpassing the strongest reported SR among the compared methods by 4.05%. Under the stricter 0.25 m success criterion, it improves the best reported SR and SPL by 13.89% and 10.67%, respectively. PRUDENT-Nav further achieves 81.10% SR on HM3D-v2 and 63.35% SR on HM3D-OVON, exceeding the highest reported SR among the compared methods by 0.30% and 4.05%, respectively. Extensive ablations demonstrate the complementary benefits of verification-driven decisions, episodic memory, and cost-aware exploration.</p></div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="content-width">
+        <div class="section-heading"><h2 id="method-title">Method overview</h2></div>
+        <figure class="method-figure">
+          <button type="button" class="figure-button" id="open-method" aria-label="Enlarge the PRUDENT-Nav method overview" aria-haspopup="dialog">
+            <img src="assets/images/method.webp" width="2430" height="1395" alt="PRUDENT-Nav overview: frontier and candidate selection reads Dual-Perspective Episodic Memory. The Verification-Gated Decision Loop coordinates Visit Assessment, Viewpoint Grounding, and Arrival Validation. Rejection excludes snapshots and cools down objects; confirmation stops the agent. Cost-Aware Exploration supplies new views." decoding="async">
+            <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Enlarge figure</span>
+          </button>
+          <figcaption><strong>PRUDENT-Nav overview.</strong> VGDL coordinates candidate assessment, viewpoint grounding, and arrival validation, with rejection triggering search-state updates. DPEM supports cross-request experience reuse through Query Bank and Scene Notes, while CAE guides frontier selection when further exploration is needed.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section demos-section" id="demos" aria-labelledby="demos-title">
+      <div class="content-width">
+        <div class="section-heading"><h2 id="demos-title">Navigation demos</h2><p>Recorded navigation episodes, with first-person observations, trajectories, and decision states.</p></div>
+        <figure class="featured-demo">
+          <div class="video-frame">
+            <video id="featured-video" controls playsinline preload="none" poster="assets/images/lifelong-navigation-poster.webp" width="1920" height="1080" aria-label="Lifelong navigation across five sequential goals">
+              <source src="assets/videos/lifelong-navigation.mp4" type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+          </div>
+          <figcaption class="video-caption"><div><h3 id="featured-title">Lifelong navigation</h3><p id="featured-description">Five sequential image, description, and category goals, showing exploration, candidate inspection, arrival validation, and experience reuse.</p></div><span class="video-duration" id="featured-duration">3:34</span></figcaption>
+        </figure>
+        <div class="demo-picker" role="group" aria-label="Choose a navigation demo">
+          <button class="demo-choice is-active" type="button" data-demo="lifelong-navigation" aria-pressed="true">
+            <img src="assets/images/lifelong-navigation-poster.webp" width="1920" height="1080" loading="lazy" alt=""><span class="demo-choice-copy"><strong>Lifelong navigation</strong><span>Sequential goals · 3:34</span></span>
+          </button>
+          <button class="demo-choice" type="button" data-demo="verification-recovery" aria-pressed="false">
+            <img src="assets/images/verification-recovery-poster.webp" width="1920" height="1080" loading="lazy" alt=""><span class="demo-choice-copy"><strong>Verification & recovery</strong><span>Rejected candidate · 2:12</span></span>
+          </button>
+          <button class="demo-choice" type="button" data-demo="query-bank" aria-pressed="false">
+            <img src="assets/images/query-bank-poster.webp" width="1920" height="1080" loading="lazy" alt=""><span class="demo-choice-copy"><strong>Query Bank reuse</strong><span>Nine sequential goals · 5:39</span></span>
+          </button>
+          <button class="demo-choice" type="button" data-demo="scene-notes" aria-pressed="false">
+            <img src="assets/images/scene-notes-poster.webp" width="1920" height="1080" loading="lazy" alt=""><span class="demo-choice-copy"><strong>Scene Notes & grounding</strong><span>Candidate-specific evidence · 0:58</span></span>
+          </button>
+        </div>
+        <p class="demo-status visually-hidden" role="status" aria-live="polite"></p>
+        <noscript><p class="noscript-videos">Additional demos: <a href="assets/videos/verification-recovery.mp4">Verification & recovery</a>, <a href="assets/videos/query-bank.mp4">Query Bank reuse</a>, <a href="assets/videos/scene-notes.mp4">Scene Notes & grounding</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="content-width">
+        <div class="section-heading"><h2 id="results-title">Main results</h2><p>Comparison with state-of-the-art methods on GOAT-Bench, HM3D-v2, and HM3D-OVON.</p></div>
+        <div class="results-legend"><span>SR and SPL (%) · higher is better</span><span><span class="legend-swatch" aria-hidden="true"></span> PRUDENT-Nav <span class="legend-divider" aria-hidden="true">/</span> <strong>Bold</strong> = best reported</span></div>
+        <div class="goat-results-grid"><article class="result-panel" id="goat-1m">
+ <div class="table-heading"><h3>GOAT-Bench</h3><p>Evaluation radius: 1 m</p></div>
+ <div class="table-scroll" tabindex="0" role="region" aria-label="GOAT-Bench, Evaluation radius: 1 m, comparison table">
+ <table><caption class="visually-hidden">GOAT-Bench, Evaluation radius: 1 m. Success rate and SPL in percent; higher is better.</caption>
+ <thead><tr><th scope="col">Method</th><th scope="col">SR <span aria-label="higher is better">↑</span></th><th scope="col">SPL <span aria-label="higher is better">↑</span></th></tr></thead>
+ <tbody><tr><th scope="row">ReEXplore</th><td>59.80</td><td>42.50</td></tr>
+<tr><th scope="row">3D-Mem</th><td>69.10</td><td>48.90</td></tr>
+<tr><th scope="row">HIMM</th><td>72.80</td><td>56.10</td></tr>
+<tr><th scope="row">HGR</th><td>72.40</td><td>56.20</td></tr>
+<tr><th scope="row">ObsGraph</th><td>72.70</td><td>51.50</td></tr>
+<tr><th scope="row">SCOPE</th><td>73.70</td><td>53.50</td></tr>
+<tr><th scope="row">NavHarness (GPT-4o)</th><td>77.60</td><td><strong>56.40</strong></td></tr>
+<tr><th scope="row">MSGNav</th><td>66.52</td><td>–</td></tr>
+<tr><th scope="row">SSTG-Nav</th><td>70.11</td><td>46.88</td></tr>
+<tr class="ours"><th scope="row">PRUDENT-Nav</th><td><strong>81.65</strong></td><td>55.50</td></tr>
+</tbody></table></div></article><article class="result-panel" id="goat-025m">
+ <div class="table-heading"><h3>GOAT-Bench</h3><p>Evaluation radius: 0.25 m</p></div>
+ <div class="table-scroll" tabindex="0" role="region" aria-label="GOAT-Bench, Evaluation radius: 0.25 m, comparison table">
+ <table><caption class="visually-hidden">GOAT-Bench, Evaluation radius: 0.25 m. Success rate and SPL in percent; higher is better.</caption>
+ <thead><tr><th scope="col">Method</th><th scope="col">SR <span aria-label="higher is better">↑</span></th><th scope="col">SPL <span aria-label="higher is better">↑</span></th></tr></thead>
+ <tbody><tr><th scope="row">MSGNav</th><td>52.00</td><td>29.60</td></tr>
+<tr><th scope="row">SSTG-Nav</th><td>64.53</td><td>42.83</td></tr>
+<tr class="ours"><th scope="row">PRUDENT-Nav</th><td><strong>78.42</strong></td><td><strong>53.50</strong></td></tr>
+</tbody></table></div></article></div>
+        <p class="table-note"><strong>GOAT-Bench.</strong> Published results follow their respective evaluation protocols. NavHarness reports three-seed mean ± s.d. on its GPT-4o subset. MSGNav’s 1 m SR is taken from its threshold analysis. SSTG-Nav employs goal-independent pre-survey, navmesh-assisted execution, and episode-macro aggregation. Dashes denote unavailable results.</p>
+        <div class="hm3d-results-grid"><article class="result-panel" id="hm3d-v2">
+ <div class="table-heading"><h3>HM3D-v2</h3><p>Object-goal navigation</p></div>
+ <div class="table-scroll" tabindex="0" role="region" aria-label="HM3D-v2, Object-goal navigation, comparison table">
+ <table><caption class="visually-hidden">HM3D-v2, Object-goal navigation. Success rate and SPL in percent; higher is better.</caption>
+ <thead><tr><th scope="col">Method</th><th scope="col">SR <span aria-label="higher is better">↑</span></th><th scope="col">SPL <span aria-label="higher is better">↑</span></th></tr></thead>
+ <tbody><tr><th scope="row">SG-Nav</th><td>49.60</td><td>25.50</td></tr>
+<tr><th scope="row">DRIVE-Nav</th><td>72.40</td><td><strong>41.30</strong></td></tr>
+<tr><th scope="row">MSGNav</th><td>74.10</td><td>33.40</td></tr>
+<tr><th scope="row">HarnessVLN</th><td>76.00</td><td>37.90</td></tr>
+<tr><th scope="row">SysNav</th><td>80.80</td><td>37.20</td></tr>
+<tr class="ours"><th scope="row">PRUDENT-Nav</th><td><strong>81.10</strong></td><td>38.28</td></tr>
+</tbody></table></div></article><article class="result-panel" id="hm3d-ovon">
+ <div class="table-heading"><h3>HM3D-OVON</h3><p>Open-vocabulary object navigation</p></div>
+ <div class="table-scroll" tabindex="0" role="region" aria-label="HM3D-OVON, Open-vocabulary object navigation, comparison table">
+ <table><caption class="visually-hidden">HM3D-OVON, Open-vocabulary object navigation. Success rate and SPL in percent; higher is better.</caption>
+ <thead><tr><th scope="col">Method</th><th scope="col">SR <span aria-label="higher is better">↑</span></th><th scope="col">SPL <span aria-label="higher is better">↑</span></th></tr></thead>
+ <tbody><tr><th scope="row">DRIVE-Nav</th><td>50.20</td><td>32.60</td></tr>
+<tr><th scope="row">MSGNav</th><td>48.30</td><td>27.00</td></tr>
+<tr><th scope="row">HarnessVLN</th><td>59.30</td><td><strong>36.60</strong></td></tr>
+<tr><th scope="row">SysNav</th><td>54.90</td><td>26.10</td></tr>
+<tr class="ours"><th scope="row">PRUDENT-Nav</th><td><strong>63.35</strong></td><td>30.01</td></tr>
+</tbody></table></div></article></div>
+        <p class="table-note"><strong>HM3D-v2 and HM3D-OVON.</strong> Published results follow their respective evaluation protocols. Cross-paper comparisons should be interpreted with consideration of differences in model backbones and evaluation protocols.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>PRUDENT-Nav</span><span>A Deliberative Harness for Reliable Lifelong Embodied Navigation</span></footer>
+  <dialog id="method-dialog" class="figure-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-toolbar"><h2 id="dialog-title">Method overview</h2><button id="close-method" type="button" class="close-dialog" aria-label="Close enlarged figure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div class="dialog-image-scroll"><img src="assets/images/method.png" width="2430" height="1395" alt="Enlarged PRUDENT-Nav method overview"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "source": "paper_1946.pdf",
+  "title": "PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation",
+  "abstract": "Lifelong embodied navigation requires agents to accomplish successive goals under incomplete scene observations while accumulating and reusing experience across tasks. Although existing navigation systems can retrieve plausible goal candidates from scene memory, such candidates do not necessarily provide appropriate viewpoints for inspection or sufficient evidence for task completion. Moreover, verification failures should inform subsequent decisions rather than merely terminate individual attempts. To address these challenges, we propose PRUDENT-Nav, a deliberative navigation harness that integrates verification feedback into a closed-loop decision-making process. Specifically, a Verification-Gated Decision Loop (VGDL) coordinates candidate assessment, goal-conditioned viewpoint grounding, and arrival validation, where rejection updates candidate eligibility and guides subsequent search and recovery. Dual-Perspective Episodic Memory (DPEM) maintains a Query Bank of confirmed request–stop associations and Scene Notes of candidate-specific verification findings, enabling conditional experience reuse across tasks. Cost-Aware Exploration (CAE) further balances frontier potential against navigation cost to improve exploration efficiency. On GOAT-Bench, PRUDENT-Nav achieves 81.65% SR and 55.50% SPL, surpassing the strongest reported SR among the compared methods by 4.05%. Under the stricter 0.25 m success criterion, it improves the best reported SR and SPL by 13.89% and 10.67%, respectively. PRUDENT-Nav further achieves 81.10% SR on HM3D-v2 and 63.35% SR on HM3D-OVON, exceeding the highest reported SR among the compared methods by 0.30% and 4.05%, respectively. Extensive ablations demonstrate the complementary benefits of verification-driven decisions, episodic memory, and cost-aware exploration.",
+  "results": {
+    "goat-1m": {
+      "title": "GOAT-Bench",
+      "subtitle": "Evaluation radius: 1 m",
+      "rows": [
+        [
+          "ReEXplore",
+          "59.80",
+          "42.50"
+        ],
+        [
+          "3D-Mem",
+          "69.10",
+          "48.90"
+        ],
+        [
+          "HIMM",
+          "72.80",
+          "56.10"
+        ],
+        [
+          "HGR",
+          "72.40",
+          "56.20"
+        ],
+        [
+          "ObsGraph",
+          "72.70",
+          "51.50"
+        ],
+        [
+          "SCOPE",
+          "73.70",
+          "53.50"
+        ],
+        [
+          "NavHarness (GPT-4o)",
+          "77.60",
+          "56.40"
+        ],
+        [
+          "MSGNav",
+          "66.52",
+          null
+        ],
+        [
+          "SSTG-Nav",
+          "70.11",
+          "46.88"
+        ],
+        [
+          "PRUDENT-Nav",
+          "81.65",
+          "55.50"
+        ]
+      ]
+    },
+    "goat-025m": {
+      "title": "GOAT-Bench",
+      "subtitle": "Evaluation radius: 0.25 m",
+      "rows": [
+        [
+          "MSGNav",
+          "52.00",
+          "29.60"
+        ],
+        [
+          "SSTG-Nav",
+          "64.53",
+          "42.83"
+        ],
+        [
+          "PRUDENT-Nav",
+          "78.42",
+          "53.50"
+        ]
+      ]
+    },
+    "hm3d-v2": {
+      "title": "HM3D-v2",
+      "subtitle": "Object-goal navigation",
+      "rows": [
+        [
+          "SG-Nav",
+          "49.60",
+          "25.50"
+        ],
+        [
+          "DRIVE-Nav",
+          "72.40",
+          "41.30"
+        ],
+        [
+          "MSGNav",
+          "74.10",
+          "33.40"
+        ],
+        [
+          "HarnessVLN",
+          "76.00",
+          "37.90"
+        ],
+        [
+          "SysNav",
+          "80.80",
+          "37.20"
+        ],
+        [
+          "PRUDENT-Nav",
+          "81.10",
+          "38.28"
+        ]
+      ]
+    },
+    "hm3d-ovon": {
+      "title": "HM3D-OVON",
+      "subtitle": "Open-vocabulary object navigation",
+      "rows": [
+        [
+          "DRIVE-Nav",
+          "50.20",
+          "32.60"
+        ],
+        [
+          "MSGNav",
+          "48.30",
+          "27.00"
+        ],
+        [
+          "HarnessVLN",
+          "59.30",
+          "36.60"
+        ],
+        [
+          "SysNav",
+          "54.90",
+          "26.10"
+        ],
+        [
+          "PRUDENT-Nav",
+          "63.35",
+          "30.01"
+        ]
+      ]
+    }
+  }
+}
